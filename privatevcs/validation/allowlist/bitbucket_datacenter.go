@@ -28,6 +28,23 @@ var bitbucketDatacenterPatterns = map[string]bitbucketDatacenterPattern{
 		Method: http.MethodGet,
 		Path:   regexp.MustCompile(`^/rest/api/1.0/projects/(?P<projectKey>[^/]+)/repos/(?P<repositorySlug>[^/]+)/branches$`),
 	},
+	"List Tags": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile(`^/rest/api/1.0/projects/(?P<projectKey>[^/]+)/repos/(?P<repositorySlug>[^/]+)/tags$`),
+	},
+	"Get Tag": {
+		// The Bitbucket client does not escape slashes in tag names.
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile(`^/rest/api/1.0/projects/(?P<projectKey>[^/]+)/repos/(?P<repositorySlug>[^/]+)/tags/.+$`),
+	},
+	"Git Clone - info/refs": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile(`^/scm/(?P<projectKey>[^/]+)/(?P<repositorySlug>[^/]+)\.git/info/refs$`),
+	},
+	"Git Clone - git-upload-pack": {
+		Method: http.MethodPost,
+		Path:   regexp.MustCompile(`^/scm/(?P<projectKey>[^/]+)/(?P<repositorySlug>[^/]+)\.git/git-upload-pack$`),
+	},
 	"Get Commit": {
 		Method: http.MethodGet,
 		Path:   regexp.MustCompile(`^/rest/api/1.0/projects/(?P<projectKey>[^/]+)/repos/(?P<repositorySlug>[^/]+)/commits/(?P<commitSHA>[^/]+)$`),
