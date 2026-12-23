@@ -37,10 +37,13 @@ func TestMatchRequest(t *testing.T) {
 		{validation.BitbucketDatacenter, http.MethodGet, bitbucketRepo + "/tags/release/v1.0", "Get Tag", "KEY/infra"},
 		{validation.BitbucketDatacenter, http.MethodGet, bitbucketRepo + "/tags/%C3%A9t%C3%A9", "Get Tag", "KEY/infra"},
 		{validation.BitbucketDatacenter, http.MethodGet, bitbucketRepo + "/tags/../../other", "", ""},
+		{validation.BitbucketDatacenter, http.MethodGet, bitbucketRepo + "/tags/..;/..;/other", "", ""},
+		{validation.BitbucketDatacenter, http.MethodGet, bitbucketRepo + "/tags/%2e%2e;x/%2e%2e;x/other", "", ""},
 		{validation.BitbucketDatacenter, http.MethodGet, "/scm/KEY/infra.git/info/refs", "Git Clone - info/refs", "KEY/infra"},
 		{validation.BitbucketDatacenter, http.MethodPost, "/scm/KEY/infra.git/git-upload-pack", "Git Clone - git-upload-pack", "KEY/infra"},
 
 		{validation.GitHubEnterprise, http.MethodGet, "/api/v3/repos/octocats/infra/check-suites/12/check-runs", "List Check Runs in Check Suite", "octocats/infra"},
+		{validation.GitHubEnterprise, http.MethodPost, "/api/v3/app-manifests/abc123/conversions", "Create App From Manifest", ""},
 		{validation.GitHubEnterprise, http.MethodGet, "/api/v3/app/hook/config", "Get App Webhook Configuration", ""},
 		{validation.GitHubEnterprise, http.MethodPatch, "/api/v3/app/hook/config", "Update App Webhook Configuration", ""},
 		{validation.GitHubEnterprise, http.MethodGet, "/octocats/infra.git/info/refs", "Git Clone - info/refs", "octocats/infra"},

@@ -23,7 +23,9 @@ var vendorMatchers = map[validation.Vendor]func(r *http.Request) (name string, p
 // If the request isn't scope to a project (i.e. listing projects) it returns an empty string.
 func MatchRequest(vendor validation.Vendor, r *http.Request) (name string, project string, err error) {
 	// Patterns match the path as it was sent, so refuse one that resolves to something else.
+	// A segment can carry parameters after a semicolon, which are not part of its name.
 	for _, segment := range strings.Split(r.URL.Path, "/") {
+		segment, _, _ = strings.Cut(segment, ";")
 		if segment == "." || segment == ".." {
 			return "", "", ErrNoMatch
 		}

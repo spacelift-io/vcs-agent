@@ -77,6 +77,10 @@ var githubEnterprisePatterns = map[string]githubEnterprisePattern{
 		Method: http.MethodGet,
 		Path:   regexp.MustCompile("^/(api/v3/)?app$"),
 	},
+	"Create App From Manifest": {
+		Method: http.MethodPost,
+		Path:   regexp.MustCompile("^/(api/v3/)?app-manifests/[^/]+/conversions$"),
+	},
 	"Get App Webhook Configuration": {
 		Method: http.MethodGet,
 		Path:   regexp.MustCompile("^/(api/v3/)?app/hook/config$"),
