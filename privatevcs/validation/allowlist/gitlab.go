@@ -20,6 +20,14 @@ var gitlabPatterns = map[string]gitlabPattern{
 		Method: http.MethodGet,
 		Path:   regexp.MustCompile("^/api/v4/user$"),
 	},
+	"Get Current Access Token": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile("^/api/v4/personal_access_tokens/self$"),
+	},
+	"Get Namespace": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile("^/api/v4/namespaces/[^/]+$"),
+	},
 	"List Projects": {
 		Method: http.MethodGet,
 		Path:   regexp.MustCompile("^/api/v4/projects$"),
@@ -36,9 +44,21 @@ var gitlabPatterns = map[string]gitlabPattern{
 		Method: http.MethodGet,
 		Path:   regexp.MustCompile("^/api/v4/projects/(?P<project>[^/]+)/repository/branches/[^/]+$"),
 	},
+	"List Tags": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile("^/api/v4/projects/(?P<project>[^/]+)/repository/tags$"),
+	},
+	"Get Tag": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile("^/api/v4/projects/(?P<project>[^/]+)/repository/tags/[^/]+$"),
+	},
 	"Get Commit": {
 		Method: http.MethodGet,
-		Path:   regexp.MustCompile("^/api/v4/projects/(?P<project>[^/]+)/repository/commits/[0-9a-f]{40}$"),
+		Path:   regexp.MustCompile("^/api/v4/projects/(?P<project>[^/]+)/repository/commits/[^/]+$"),
+	},
+	"Get Commit Diff": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile("^/api/v4/projects/(?P<project>[^/]+)/repository/commits/[^/]+/diff$"),
 	},
 	"Set Commit Status": {
 		Method: http.MethodPost,
@@ -106,11 +126,11 @@ var gitlabPatterns = map[string]gitlabPattern{
 	},
 	"Git Clone - info/refs": {
 		Method: http.MethodGet,
-		Path:   regexp.MustCompile(`^/(?P<project>[^/]+\/[^/]+)\.git/info/refs$`),
+		Path:   regexp.MustCompile(`^/(?P<project>[^/]+(/[^/]+)+)\.git/info/refs$`),
 	},
 	"Git Clone - git-upload-pack": {
 		Method: http.MethodPost,
-		Path:   regexp.MustCompile(`^/(?P<project>[^/]+\/[^/]+)\.git/git-upload-pack$`),
+		Path:   regexp.MustCompile(`^/(?P<project>[^/]+(/[^/]+)+)\.git/git-upload-pack$`),
 	},
 }
 

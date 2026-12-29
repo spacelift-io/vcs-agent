@@ -145,6 +145,8 @@ var app = &cli.Command{
 		flagPoolToken,
 		flagTargetBaseEndpoint,
 		flagVCSVendor,
+		flagUseAllowlist,
+		flagBlocklistPath,
 		flagDebugPrintAll,
 		flagHTTPDisableResponseCompression,
 		flagCACert,
@@ -208,14 +210,16 @@ var app = &cli.Command{
 			if validationStrategy, err = allowlist.New(cmd.String(flagAllowedProjects.Name)); err != nil {
 				stdlog.Fatal("could not create request allowlist: ", err.Error())
 			}
+		} else if cmd.IsSet(flagAllowedProjects.Name) {
+			ctx.Warnf("--allowed-projects only applies together with --use-allowlist")
 		}
 
-		if cmd.IsSet(flagBlocklistPath.Name) {
+		if blocklistPath := cmd.String(flagBlocklistPath.Name); blocklistPath != "" {
 			if useAllowlist {
 				stdlog.Fatal("--use-allowlist and --blocklist-path are mutually exclusive")
 			}
 
-			if validationStrategy, err = blocklist.Load(cmd.String(flagBlocklistPath.Name)); err != nil {
+			if validationStrategy, err = blocklist.Load(blocklistPath); err != nil {
 				stdlog.Fatal("could not create request blocklist: ", err.Error())
 			}
 		}

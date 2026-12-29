@@ -25,6 +25,10 @@ var githubEnterprisePatterns = map[string]githubEnterprisePattern{
 		Method: http.MethodPost,
 		Path:   regexp.MustCompile("^/(api/v3/)?repos/(?P<project>[^/]+/[^/]+)/check-runs$"),
 	},
+	"List Check Runs in Check Suite": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile("^/(api/v3/)?repos/(?P<project>[^/]+/[^/]+)/check-suites/[0-9]+/check-runs$"),
+	},
 	"Create Deployment": {
 		Method: http.MethodPost,
 		Path:   regexp.MustCompile("^/(api/v3/)?repos/(?P<project>[^/]+/[^/]+)/deployments$"),
@@ -72,6 +76,26 @@ var githubEnterprisePatterns = map[string]githubEnterprisePattern{
 	"Get app details": {
 		Method: http.MethodGet,
 		Path:   regexp.MustCompile("^/(api/v3/)?app$"),
+	},
+	"Create App From Manifest": {
+		Method: http.MethodPost,
+		Path:   regexp.MustCompile("^/(api/v3/)?app-manifests/[^/]+/conversions$"),
+	},
+	"Get App Webhook Configuration": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile("^/(api/v3/)?app/hook/config$"),
+	},
+	"Update App Webhook Configuration": {
+		Method: http.MethodPatch,
+		Path:   regexp.MustCompile("^/(api/v3/)?app/hook/config$"),
+	},
+	"Git Clone - info/refs": {
+		Method: http.MethodGet,
+		Path:   regexp.MustCompile(`^/(?P<project>[^/]+/[^/]+)\.git/info/refs$`),
+	},
+	"Git Clone - git-upload-pack": {
+		Method: http.MethodPost,
+		Path:   regexp.MustCompile(`^/(?P<project>[^/]+/[^/]+)\.git/git-upload-pack$`),
 	},
 	"Get user details": {
 		Method: http.MethodGet,
